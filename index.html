@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menoe Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --champagne: #e8d5b0;
+  --champagne-light: #f5edda;
+  --champagne-pale: #faf6ee;
+  --gold: #c9a84c;
+  --gold-light: #e2c47a;
+  --charcoal: #1a1a1a;
+  --charcoal-mid: #242424;
+  --charcoal-light: #2e2e2e;
+  --charcoal-muted: #3a3a3a;
+  --text-muted: #888;
+  --text-dim: #555;
+  --white: #ffffff;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--charcoal);
+  color: var(--champagne-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── CURSOR ─── */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease-out, width 0.3s, height 0.3s;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 64px;
+  transition: background var(--transition), padding var(--transition);
+}
+
+nav.scrolled {
+  background: rgba(26,26,26,0.96);
+  backdrop-filter: blur(12px);
+  padding: 16px 64px;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--champagne);
+  text-decoration: none;
+}
+
+.nav-logo span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 36px; align-items: center; }
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover { color: var(--champagne); }
+.nav-links a:hover::after { width: 100%; }
+
+.btn-nav {
+  padding: 11px 28px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition);
+  font-family: 'Outfit', sans-serif;
+}
+
+.btn-nav:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+/* ─── HAMBURGER ─── */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 26px; height: 1px; background: var(--champagne); transition: all 0.3s; }
+
+.mobile-menu {
+  display: none;
+  position: fixed; inset: 0; z-index: 99;
+  background: var(--charcoal);
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 40px;
+}
+
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 28px; color: var(--champagne); text-decoration: none; font-family: 'Cormorant Garamond', serif; font-weight: 300; }
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 120px 64px 80px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: 
+    radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%);
+}
+
+.hero-grid-lines {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1100px; margin: auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+
+.hero-left {}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 68px;
+  line-height: 1.08;
+  font-weight: 300;
+  color: var(--champagne-light);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-desc {
+  margin-top: 28px;
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 440px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-ctas {
+  margin-top: 48px;
+  display: flex; gap: 20px; align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-primary {
+  padding: 16px 40px;
+  background: var(--gold);
+  color: var(--charcoal);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  transition: all var(--transition);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  transition: color var(--transition);
+  letter-spacing: 0.05em;
+}
+
+.btn-ghost:hover { color: var(--champagne); }
+.btn-ghost::after { content: '→'; transition: transform var(--transition); }
+.btn-ghost:hover::after { transform: translateX(4px); }
+
+.hero-right {
+  opacity: 0;
+  animation: fadeIn 1s 0.5s forwards;
+}
+
+.hero-visual {
+  background: var(--charcoal-mid);
+  border: 1px solid rgba(201,168,76,0.2);
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-visual img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: opacity 1.5s;
+}
+
+.hero-visual img.active { opacity: 1; }
+
+.hero-visual-label {
+  position: absolute; bottom: 20px; left: 20px;
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+  background: rgba(26,26,26,0.85);
+  padding: 8px 14px;
+}
+
+.hero-stats {
+  display: flex; gap: 40px;
+  margin-top: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 300;
+  color: var(--champagne);
+}
+
+.stat-label {
+  font-size: 11px; color: var(--text-muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ─── SECTION BASE ─── */
+section { padding: 120px 64px; }
+
+.section-eyebrow {
+  font-size: 11px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 500; margin-bottom: 16px;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 300;
+  color: var(--champagne-light);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+.section-sub {
+  font-size: 16px; color: var(--text-muted);
+  max-width: 560px; line-height: 1.8; font-weight: 300;
+}
+
+/* ─── SERVICES ─── */
+#services { background: var(--charcoal-mid); }
+
+.services-inner { max-width: 1200px; margin: auto; }
+
+.services-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 80px;
+}
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; background: rgba(201,168,76,0.1);
+}
+
+.service-card {
+  background: var(--charcoal-mid);
+  padding: 56px 44px;
+  position: relative; overflow: hidden;
+  transition: background var(--transition);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--gold);
+  transition: height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-card:hover { background: rgba(201,168,76,0.05); }
+.service-card:hover::before { height: 100%; }
+
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 300;
+  color: rgba(201,168,76,0.15);
+  line-height: 1;
+  margin-bottom: 28px;
+}
+
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 400;
+  color: var(--champagne);
+  margin-bottom: 16px;
+}
+
+.service-card p {
+  font-size: 14px; color: var(--text-muted);
+  line-height: 1.8; font-weight: 300;
+}
+
+.service-tags {
+  margin-top: 24px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.tag {
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 5px 12px;
+}
+
+/* ─── PORTFOLIO ─── */
+#portfolio { background: var(--charcoal); }
+.portfolio-inner { max-width: 1280px; margin: auto; }
+
+.portfolio-header { margin-bottom: 56px; }
+
+.portfolio-filters {
+  display: flex; gap: 4px; margin-bottom: 48px; flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--text-muted);
+  font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; font-weight: 600;
+  cursor: pointer; font-family: 'Outfit', sans-serif;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--charcoal);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 260px;
+  gap: 16px;
+}
+
+.portfolio-item {
+  position: relative; overflow: hidden;
+  cursor: pointer; background: var(--charcoal-mid);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.portfolio-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+.portfolio-item:nth-child(2) { grid-column: span 5; }
+.portfolio-item:nth-child(3) { grid-column: span 5; }
+.portfolio-item:nth-child(4) { grid-column: span 4; }
+.portfolio-item:nth-child(5) { grid-column: span 4; }
+.portfolio-item:nth-child(6) { grid-column: span 4; }
+
+.portfolio-item.hidden { opacity: 0; pointer-events: none; transform: scale(0.96); }
+
+.portfolio-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: brightness(0.85);
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.7);
+}
+
+.portfolio-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,26,26,0.9) 0%, transparent 60%);
+  opacity: 0; transition: opacity var(--transition);
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 28px;
+}
+
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+.portfolio-overlay h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--champagne);
+  margin-bottom: 6px;
+}
+
+.portfolio-overlay span {
+  font-size: 11px; color: var(--gold);
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+
+/* ─── PLACEHOLDER IMAGES ─── */
+.img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--charcoal-light);
+  color: rgba(201,168,76,0.3);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px; letter-spacing: 0.1em;
+  flex-direction: column; gap: 8px;
+  text-align: center; padding: 20px;
+}
+
+.img-placeholder .icon {
+  font-size: 32px; opacity: 0.4;
+  margin-bottom: 8px;
+}
+
+/* ─── ABOUT ─── */
+#about { background: var(--charcoal-mid); }
+
+.about-inner {
+  max-width: 1200px; margin: auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 100px; align-items: center;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-img-wrap {
+  aspect-ratio: 3/4;
+  background: var(--charcoal-light);
+  border: 1px solid rgba(201,168,76,0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.about-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.about-badge {
+  position: absolute; bottom: -20px; right: -20px;
+  width: 120px; height: 120px;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+
+.about-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 300;
+  color: var(--charcoal); line-height: 1;
+}
+
+.about-badge-label {
+  font-size: 9px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--charcoal);
+  font-weight: 700; text-align: center;
+  margin-top: 4px;
+}
+
+.about-right p {
+  font-size: 16px; color: var(--text-muted);
+  line-height: 1.9; font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.about-skills {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.skill-row { display: flex; flex-direction: column; gap: 6px; }
+
+.skill-label {
+  display: flex; justify-content: space-between;
+  font-size: 12px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--champagne);
+}
+
+.skill-bar {
+  height: 2px; background: rgba(201,168,76,0.15);
+  position: relative; overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%; background: var(--gold);
+  width: 0; transition: width 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials { background: var(--charcoal); }
+.testimonials-inner { max-width: 1200px; margin: auto; }
+
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; margin-top: 70px;
+  background: rgba(201,168,76,0.08);
+}
+
+.testimonial-card {
+  background: var(--charcoal);
+  padding: 48px 40px;
+  transition: background var(--transition);
+}
+
+.testimonial-card:hover { background: var(--charcoal-mid); }
+
+.stars { color: var(--gold); font-size: 14px; margin-bottom: 24px; letter-spacing: 3px; }
+
+.testimonial-card blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 300;
+  font-style: italic; color: var(--champagne-light);
+  line-height: 1.6; margin-bottom: 32px;
+}
+
+.client-info { display: flex; align-items: center; gap: 16px; }
+
+.client-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%; background: var(--charcoal-light);
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--gold);
+}
+
+.client-name { font-size: 14px; color: var(--champagne); font-weight: 500; }
+.client-title { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ─── PRICING ─── */
+#pricing { background: var(--charcoal-mid); }
+.pricing-inner { max-width: 1100px; margin: auto; }
+
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; margin-top: 70px;
+  background: rgba(201,168,76,0.1);
+}
+
+.pricing-card {
+  background: var(--charcoal-mid);
+  padding: 56px 44px;
+  position: relative;
+  transition: background var(--transition);
+}
+
+.pricing-card.featured {
+  background: var(--gold);
+}
+
+.pricing-card.featured * { color: var(--charcoal) !important; }
+.pricing-card.featured .price-currency,
+.pricing-card.featured .price-amount { color: var(--charcoal) !important; }
+
+.pricing-badge {
+  position: absolute; top: 20px; right: 20px;
+  font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; font-weight: 700;
+  background: var(--charcoal); color: var(--gold);
+  padding: 5px 12px;
+}
+
+.pricing-tier {
+  font-size: 11px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 600; margin-bottom: 20px;
+}
+
+.pricing-card.featured .pricing-tier { color: var(--charcoal); }
+
+.price-wrap { margin-bottom: 40px; }
+.price-currency {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; color: var(--champagne);
+  vertical-align: top; line-height: 1.6;
+}
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px; font-weight: 300;
+  color: var(--champagne-light); line-height: 1;
+}
+
+.price-note { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+
+.pricing-features {
+  list-style: none; margin-bottom: 44px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.pricing-features li {
+  font-size: 14px; color: var(--text-muted);
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 300;
+}
+
+.pricing-features li::before {
+  content: '✦'; color: var(--gold); font-size: 10px; flex-shrink: 0;
+}
+
+.pricing-card.featured .pricing-features li::before { color: var(--charcoal); }
+.pricing-card.featured .pricing-features li { color: rgba(26,26,26,0.8); }
+
+.btn-pricing {
+  display: block; text-align: center;
+  padding: 16px 32px;
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--champagne); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 600; text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  transition: all var(--transition);
+}
+
+.btn-pricing:hover {
+  background: var(--gold); border-color: var(--gold);
+  color: var(--charcoal);
+}
+
+.pricing-card.featured .btn-pricing {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--champagne);
+}
+
+/* ─── FAQ ─── */
+#faq { background: var(--charcoal); }
+.faq-inner { max-width: 800px; margin: auto; }
+
+.faq-list { margin-top: 60px; }
+
+.faq-item {
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.faq-question {
+  width: 100%; background: none; border: none;
+  padding: 28px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; text-align: left;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400;
+  color: var(--champagne-light);
+  transition: color var(--transition);
+  gap: 24px;
+}
+
+.faq-question:hover { color: var(--gold); }
+
+.faq-icon {
+  width: 28px; height: 28px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--gold);
+  flex-shrink: 0; transition: transform 0.3s;
+}
+
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.3s;
+}
+
+.faq-answer-inner {
+  padding-bottom: 28px;
+  font-size: 15px; color: var(--text-muted);
+  line-height: 1.9; font-weight: 300;
+}
+
+.faq-item.open .faq-answer { max-height: 400px; }
+
+/* ─── BLOG ─── */
+#blog { background: var(--charcoal-mid); }
+.blog-inner { max-width: 1200px; margin: auto; }
+
+.blog-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 2px; margin-top: 70px;
+  background: rgba(201,168,76,0.08);
+}
+
+.blog-card {
+  background: var(--charcoal-mid);
+  overflow: hidden; cursor: pointer;
+  transition: background var(--transition);
+}
+
+.blog-card:hover { background: var(--charcoal-light); }
+
+.blog-img {
+  aspect-ratio: 16/10; background: var(--charcoal-light);
+  overflow: hidden; position: relative;
+}
+
+.blog-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s;
+}
+
+.blog-card:hover .blog-img img { transform: scale(1.05); }
+
+.blog-body { padding: 32px; }
+
+.blog-cat {
+  font-size: 10px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 600; margin-bottom: 12px;
+  display: block;
+}
+
+.blog-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400;
+  color: var(--champagne); line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.blog-card p {
+  font-size: 13px; color: var(--text-muted);
+  line-height: 1.7; font-weight: 300;
+}
+
+.blog-date {
+  margin-top: 20px; font-size: 11px;
+  color: var(--text-dim); letter-spacing: 0.08em;
+}
+
+/* ─── CONTACT ─── */
+#contact { background: var(--charcoal); }
+
+.contact-inner {
+  max-width: 1200px; margin: auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 100px; align-items: start;
+}
+
+.contact-info p {
+  font-size: 15px; color: var(--text-muted);
+  line-height: 1.9; font-weight: 300; margin-top: 20px;
+}
+
+.contact-details {
+  margin-top: 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+.contact-item {
+  display: flex; gap: 20px; align-items: flex-start;
+}
+
+.contact-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+
+.contact-item-label {
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.contact-item-val {
+  font-size: 15px; color: var(--champagne);
+  font-weight: 300;
+}
+
+.contact-item-val a {
+  color: inherit; text-decoration: none;
+  transition: color var(--transition);
+}
+
+.contact-item-val a:hover { color: var(--gold); }
+
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+
+.form-label {
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 600;
+}
+
+.form-input, .form-textarea, .form-select {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--champagne-light);
+  padding: 16px 20px;
+  font-size: 14px; font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  transition: border-color var(--transition), background var(--transition);
+  outline: none; width: 100%;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.04);
+}
+
+.form-textarea { resize: vertical; min-height: 140px; }
+
+.form-select { cursor: pointer; }
+.form-select option { background: var(--charcoal); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.btn-submit {
+  padding: 18px 48px;
+  background: var(--gold);
+  color: var(--charcoal);
+  border: none; cursor: pointer;
+  font-size: 12px; letter-spacing: 0.18em;
+  text-transform: uppercase; font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  transition: all var(--transition);
+  align-self: flex-start;
+}
+
+.btn-submit:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #111;
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 60px 64px 36px;
+}
+
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 60px;
+}
+
+.footer-brand p {
+  font-size: 13px; color: var(--text-dim);
+  line-height: 1.8; font-weight: 300;
+  margin-top: 16px; max-width: 280px;
+}
+
+.footer-col h5 {
+  font-size: 10px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 600; margin-bottom: 20px;
+}
+
+.footer-col a {
+  display: block; font-size: 13px;
+  color: var(--text-dim); text-decoration: none;
+  margin-bottom: 10px; font-weight: 300;
+  transition: color var(--transition);
+}
+
+.footer-col a:hover { color: var(--champagne); }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05);
+  font-size: 12px; color: var(--text-dim);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  nav { padding: 20px 32px; }
+  nav.scrolled { padding: 14px 32px; }
+  .nav-links { gap: 24px; }
+  section { padding: 90px 32px; }
+  .hero { padding: 120px 32px 60px; }
+  .hero-content { grid-template-columns: 1fr; gap: 60px; }
+  .hero h1 { font-size: 52px; }
+  .hero-right { max-width: 500px; }
+  .about-inner { grid-template-columns: 1fr; gap: 60px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 18px 24px; }
+  nav.scrolled { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .btn-nav { display: none; }
+  section { padding: 80px 24px; }
+  .hero { padding: 100px 24px 60px; }
+  .hero h1 { font-size: 40px; }
+  .section-title { font-size: 38px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .portfolio-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 220px;
+  }
+  .portfolio-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+  .portfolio-item:nth-child(1) { grid-column: span 2; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 30px; }
+  footer { padding: 50px 24px 30px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#blog" onclick="closeMobile()">Blog</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#"><img src="MC color.png" alt="Menoe Creative Studio" style="height:72px;"></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="btn-nav" href="https://wa.me/27849833000" target="_blank">Get a Quote</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <span class="hero-eyebrow">Menoe Creative Studio · Est. 2020</span>
+      <h1>Elevate your brand with <em>exceptional</em> design</h1>
+      <p class="hero-desc">
+        Premium graphic design, web development, and print production services crafted for brands that demand excellence.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#portfolio">View Work</a>
+        <a class="btn-ghost" href="https://wa.me/27849833000" target="_blank">Get a Quote</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">80+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div>
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-visual">
+        <!-- Replace src with your actual images -->
+        <!-- ============================================================ -->
+        <!-- HERO IMAGE 1 (shown first in slideshow)                      -->
+        <!-- Example: <img src="hero1.png" class="hero-slideshow-img active" data-index="0" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:1;transition:opacity 1.5s;"> -->
+        <!-- ============================================================ -->
+        <img src="Hero1.png" class="hero-slideshow-img active" data-index="0" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:1;transition:opacity 1.5s;">
+        <!-- ============================================================ -->
+        <!-- HERO IMAGE 2 (second slide in slideshow)                     -->
+        <!-- Example: <img src="Corp_gifts.png" class="hero-slideshow-img" data-index="1" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity 1.5s;"> -->
+        <!-- ============================================================ -->
+        <img src="Corp gifts.png" class="hero-slideshow-img" data-index="1" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity 1.5s;">
+        <div class="hero-visual-label">Selected Work</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <div>
+        <span class="section-eyebrow">What We Do</span>
+        <h2 class="section-title">Services built for <em>results</em></h2>
+      </div>
+      <p class="section-sub">We transform ideas into powerful visual identities and digital experiences that help your business stand out.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <h3>Graphic Design</h3>
+        <p>From concept to final artwork professional branding, logo design, and print-ready visual assets that make a lasting impression.</p>
+        <div class="service-tags">
+          <span class="tag">Logos</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Posters</span>
+          <span class="tag">Stationery</span>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <h3>Web Development</h3>
+        <p>Clean, responsive, and performance-driven websites that communicate credibility and convert visitors into clients.</p>
+        <div class="service-tags">
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">Responsive</span>
+          <span class="tag">E-Commerce</span>
+          <span class="tag">Landing Pages</span>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <h3>DTF & UV Print Prep</h3>
+        <p>Professionally prepared, colour-accurate artwork for DTF transfers, UV printing, and high-quality production output.</p>
+        <div class="service-tags">
+          <span class="tag">DTF Transfers</span>
+          <span class="tag">UV Print</span>
+          <span class="tag">Corporate Gifts</span>
+          <span class="tag">Apparel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-header reveal">
+      <span class="section-eyebrow">Selected Work</span>
+      <h2 class="section-title">Crafted with <em>purpose</em></h2>
+    </div>
+
+    <div class="portfolio-filters reveal">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="logo">Logo Design</button>
+      <button class="filter-btn" data-filter="web">Websites</button>
+      <button class="filter-btn" data-filter="apparel">Apparel</button>
+      <button class="filter-btn" data-filter="gifts">Corporate Gifts</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-item" data-cat="logo">
+        <!-- ============================================================ -->
+        <!-- PORTFOLIO IMAGE 1: Logo Design (large left tile)            -->
+        <!-- Example: <img src="logo_project.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
+        <!-- ============================================================ -->
+        <img src="ChatGPT Image Apr 19, 2026, 05_44_39 AM (2).png" style="width:100%;height:100%;object-fit:cover;">
+        <div class="portfolio-overlay">
+          <h4>Brand Identity System</h4>
+          <span>Logo Design</span>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="web">
+        <!-- ============================================================ -->
+        <!-- PORTFOLIO IMAGE 2: Website Design                           -->
+        <!-- Example: <img src="website_project.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
+        <!-- ============================================================ -->
+        <img src="20260418_0813_Sleek Website Mockup_simple_compose_01kpfkh2pjfg7b6x6dd422ch55.png" style="width:100%;height:100%;object-fit:cover;">
+        <div class="portfolio-overlay">
+          <h4>E-Commerce Website</h4>
+          <span>Websites</span>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="apparel">
+        <!-- ============================================================ -->
+        <!-- PORTFOLIO IMAGE 3: Apparel Design                           -->
+        <!-- Example: <img src="apparel_project.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
+        <!-- ============================================================ -->
+        <img src="20260418_0856_Image Generation_remix_01kpfp10tcfp3tx7ata5efkpgt.png" style="width:100%;height:100%;object-fit:cover;">
+        <div class="portfolio-overlay">
+          <h4>Custom Apparel Print</h4>
+          <span>Apparel</span>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="gifts">
+        <!-- ============================================================ -->
+        <!-- PORTFOLIO IMAGE 4: Corporate Gifts                          -->
+        <!-- Example: <img src="Corp_gifts.png" style="width:100%;height:100%;object-fit:cover;"> -->
+        <!-- ============================================================ -->
+        <img src="Corp gifts.png" style="width:100%;height:100%;object-fit:cover;">
+        <div class="portfolio-overlay">
+          <h4>Corporate Gift Set</h4>
+          <span>Corporate Gifts</span>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="logo">
+        <!-- ============================================================ -->
+        <!-- PORTFOLIO IMAGE 5: Branding / Logo Design 2                 -->
+        <!-- Example: <img src="branding_project.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
+        <!-- ============================================================ -->
+        <img src="20260418_0851_Image Generation_remix_01kpfnqm0ye7ga5dczxwa87dwx.png" style="width:100%;height:100%;object-fit:cover;">
+        <div class="portfolio-overlay">
+          <h4>Restaurant Branding</h4>
+          <span>Logo Design</span>
+        </div>
+      </div>
+      <div class="portfolio-item" data-cat="apparel">
+        <!-- ============================================================ -->
+        <!-- PORTFOLIO IMAGE 6: DTF Apparel Range                        -->
+        <!-- Example: <img src="Hero1.png" style="width:100%;height:100%;object-fit:cover;"> -->
+        <!-- ============================================================ -->
+        <img src="20260418_0825_Image Generation_remix_01kpfm7h93fbhvgnzapwexk7fy.png" style="width:100%;height:100%;object-fit:cover;">
+        <div class="portfolio-overlay">
+          <h4>DTF Apparel Range</h4>
+          <span>Apparel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img-wrap">
+        <div class="img-placeholder" style="aspect-ratio:3/4;">
+          <span class="icon">👤</span>
+          <span>Your professional photo here</span>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">5+</div>
+          <div class="about-badge-label">Years of Excellence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <span class="section-eyebrow reveal">The Studio</span>
+      <h2 class="section-title reveal">Design is my <em>passion</em></h2>
+      <p class="reveal">I am a Graphic Designer, Web Developer, and Print Production specialist based in South Africa. With over 5 years of professional experience, I help brands communicate their identity with clarity and confidence.</p>
+      <p class="reveal">My background spans brand identity, vector artwork, DTF and UV print preparation, and clean modern web experiences — giving clients a single trusted creative partner for everything visual.</p>
+
+      <div class="about-skills reveal">
+        <div class="skill-row">
+          <div class="skill-label"><span>Graphic Design</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Web Development</span><span>88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>DTF & UV Print Prep</span><span>92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Brand Strategy</span><span>80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="reveal" style="text-align:center;">
+      <span class="section-eyebrow">Client Stories</span>
+      <h2 class="section-title">Trusted by <em>real</em> businesses</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The branding Menoe Creative delivered transformed how our customers perceive us. Professional, precise, and on-brand every time."</blockquote>
+        <div class="client-info">
+          <div class="client-avatar">T</div>
+          <div>
+            <div class="client-name">Thabo Nkosi</div>
+            <div class="client-title">CEO, Nkosi Retail Group</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Our new website is exactly what we envisioned — clean, fast, and generates real leads. Couldn't be happier."</blockquote>
+        <div class="client-info">
+          <div class="client-avatar">S</div>
+          <div>
+            <div class="client-name">Sarah Molefe</div>
+            <div class="client-title">Owner, Molefe Events</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The DTF artwork was colour-perfect on the first print run. Menoe Creative saves us time and money with every order."</blockquote>
+        <div class="client-info">
+          <div class="client-avatar">D</div>
+          <div>
+            <div class="client-name">Deon Pietersen</div>
+            <div class="client-title">Director, ProPrint SA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <div class="reveal" style="text-align:center;">
+      <span class="section-eyebrow">Investment</span>
+      <h2 class="section-title">Transparent <em>pricing</em></h2>
+      <p class="section-sub" style="margin: 0 auto;">Clear, honest rates with no hidden fees. Custom quotes available for larger projects.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Starter</div>
+        <div class="price-wrap">
+          <span class="price-currency">R</span>
+          <span class="price-amount">1500</span>
+          <div class="price-note">per project / starting from</div>
+        </div>
+        <ul class="pricing-features">
+          <li>Logo Design (2 concepts)</li>
+          <li>1 Revision round</li>
+          <li>Final files (PNG, PDF)</li>
+          <li>Basic brand colours</li>
+          <li>5-day turnaround</li>
+        </ul>
+        <a class="btn-pricing" href="https://wa.me/27849833000" target="_blank">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Studio</div>
+        <div class="price-wrap">
+          <span class="price-currency">R</span>
+          <span class="price-amount">3000</span>
+          <div class="price-note">per project / starting from</div>
+        </div>
+        <ul class="pricing-features">
+          <li>Full Brand Identity</li>
+          <li>Logo + Stationery</li>
+          <li>3 Revision rounds</li>
+          <li>All file formats</li>
+          <li>Social media assets</li>
+          <li>7-day turnaround</li>
+        </ul>
+        <a class="btn-pricing" href="https://wa.me/27849833000" target="_blank">Get Started</a>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Premium</div>
+        <div class="price-wrap">
+          <span class="price-currency">R</span>
+          <span class="price-amount">6000</span>
+          <div class="price-note">per project / starting from</div>
+        </div>
+        <ul class="pricing-features">
+          <li>Brand Identity + Website</li>
+          <li>Up to 5 pages</li>
+          <li>10 Revision rounds</li>
+          <li>DTF print artwork</li>
+          <li>DTF Printed T-Shirt</li>
+          <li>14-day turnaround</li>
+        </ul>
+        <a class="btn-pricing" href="https://wa.me/27849833000" target="_blank">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="reveal" style="text-align:center; margin-bottom: 0;">
+      <span class="section-eyebrow">Questions</span>
+      <h2 class="section-title">Frequently <em>asked</em></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          How long does a typical project take?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Project timelines vary based on scope. Logo designs typically take 3–5 days, full brand identities 5–10 days, and website builds 1–3 weeks. Rush delivery is available for urgent projects — contact me via WhatsApp to discuss.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What file formats will I receive?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">All design projects include print-ready PDF, high-resolution PNG, and editable vector files (AI or SVG). For DTF and UV print work, I supply the exact file specifications required by your print supplier.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Do you work with clients outside South Africa?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Absolutely. I work remotely with clients across Africa and internationally. All communication and file delivery is handled digitally via WhatsApp, email, or Google Drive.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How do revisions work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Each package includes a set number of revision rounds. A revision covers reasonable changes to existing concepts — it does not include a completely new design direction. If you need a fresh concept, this can be arranged at an additional fee.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Can I request a custom quote?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes — the pricing shown is a starting guide. For larger or more complex projects, send me a message on WhatsApp with your brief and I will put together a personalised quote within 24 hours.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="blog-inner">
+    <div class="reveal">
+      <span class="section-eyebrow">Insights</span>
+      <h2 class="section-title">From the <em>studio</em></h2>
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-img">
+          <div class="img-placeholder" style="aspect-ratio:16/10;"><span class="icon">✍️</span></div>
+        </div>
+        <div class="blog-body">
+          <span class="blog-cat">Branding</span>
+          <h4>Why Your Logo Is Not Your Brand (And What Actually Is)</h4>
+          <p>A logo is just one touchpoint. Your brand is the full emotional experience a customer has with your business — here's how to build it properly.</p>
+          <div class="blog-date">January 2025</div>
+        </div>
+      </div>
+
+      <div class="blog-card reveal">
+        <div class="blog-img">
+          <div class="img-placeholder" style="aspect-ratio:16/10;"><span class="icon">🖨️</span></div>
+        </div>
+        <div class="blog-body">
+          <span class="blog-cat">Print Production</span>
+          <h4>DTF vs Screen Printing: Which Is Right for Your Order?</h4>
+          <p>Understanding the differences can save you time and money on your next apparel run.</p>
+          <div class="blog-date">December 2024</div>
+        </div>
+      </div>
+
+      <div class="blog-card reveal">
+        <div class="blog-img">
+          <div class="img-placeholder" style="aspect-ratio:16/10;"><span class="icon">💻</span></div>
+        </div>
+        <div class="blog-body">
+          <span class="blog-cat">Web Design</span>
+          <h4>5 Reasons Your Business Website Is Losing You Clients</h4>
+          <p>Most small business websites make the same mistakes. Here's how to fix them fast.</p>
+          <div class="blog-date">November 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <span class="section-eyebrow reveal">Contact</span>
+      <h2 class="section-title reveal">Let's create something <em>great</em></h2>
+      <p class="reveal">Ready to elevate your brand? Reach out and let's talk about your project. I respond to all enquiries within 24 hours.</p>
+
+      <div class="contact-details reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-val"><a href="https://wa.me/27849833000" target="_blank">+27 84 983 3000</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">Gauteng, South Africa</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Response Time</div>
+            <div class="contact-item-val">Within 24 hours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="email@company.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Required</label>
+        <select class="form-select">
+          <option value="">Select a service…</option>
+          <option>Graphic Design / Branding</option>
+          <option>Web Development</option>
+          <option>DTF & UV Print Prep</option>
+          <option>Full Brand Package</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell Me About Your Project</label>
+        <textarea class="form-textarea" placeholder="Describe your project, goals, and any specific requirements…"></textarea>
+      </div>
+      <a class="btn-submit" href="https://wa.me/27849833000" target="_blank">Send via WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <!-- ============================================================ -->
+      <!-- FOOTER LOGO: Same logo as nav                                -->
+      <!-- Example: <img src="MC_color.png" style="height:56px;">       -->
+      <!-- ============================================================ -->
+      <img src="MC color.png" alt="Menoe Creative Studio" style="height:56px;">
+      <p>Premium graphic design, web development, and print production services for brands that demand excellence.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#services">Graphic Design</a>
+      <a href="#services">Web Development</a>
+      <a href="#services">DTF & UV Print</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="footer-col">
+      <h5>Studio</h5>
+      <a href="#about">About Me</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="https://wa.me/27849833000" target="_blank">WhatsApp</a>
+      <a href="#contact">Send a Message</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Menoe Creative Studio. All rights reserved.</span>
+    <span>Crafted with precision in Gauteng, South Africa</span>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  ring.style.left = mx + 'px'; ring.style.top = my + 'px';
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '52px'; ring.style.height = '52px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+});
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// Hero slideshow
+const heroSlides = document.querySelectorAll('.hero-slideshow-img');
+let hIdx = 0;
+setInterval(() => {
+  heroSlides[hIdx].classList.remove('active');
+  heroSlides[hIdx].style.opacity = '0';
+  hIdx = (hIdx + 1) % heroSlides.length;
+  heroSlides[hIdx].classList.add('active');
+  heroSlides[hIdx].style.opacity = '1';
+}, 4500);
+
+// Portfolio filter
+const filterBtns = document.querySelectorAll('.filter-btn');
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    portfolioItems.forEach(item => {
+      if (filter === 'all' || item.dataset.cat === filter) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Skill bars
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+        fill.style.width = fill.dataset.width + '%';
+      });
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const skillSection = document.getElementById('about');
+if (skillSection) skillObserver.observe(skillSection);
+</script>
+</body>
+</html>
